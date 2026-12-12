@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # Docker est dispo sur les runners GitHub → les tests Testcontainers tournent tels quels
+      - name: Build & tests
+        run: ./mvnw -B verify
+
+      # Semaine 2 : analyse SonarQube / SonarCloud
+      # Semaine 5 : build des images + push vers Amazon ECR
