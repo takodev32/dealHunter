@@ -80,10 +80,11 @@ public class Deal {
 
     static int computeDiscount(BigDecimal original, BigDecimal deal) {
         if (original.signum() <= 0) return 0;
-        return original.subtract(deal)
+        var discount = original.subtract(deal)
                 .multiply(BigDecimal.valueOf(100))
                 .divide(original, 0, java.math.RoundingMode.HALF_UP)
                 .intValue();
+        return Math.max(0, discount);
     }
 
     public UUID getId() { return id; }
