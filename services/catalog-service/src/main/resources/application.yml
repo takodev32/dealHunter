@@ -30,6 +30,9 @@ spring:
         spring.json.use.type.headers: false
         spring.json.value.default.type: fr.dealhunter.catalog.event.DealDetectedEvent
         spring.json.trusted.packages: fr.dealhunter.catalog.event
+  mvc:
+    problemdetails:
+      enabled: true
 
 dealhunter:
   topics:
